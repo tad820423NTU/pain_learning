@@ -14,7 +14,7 @@ import re
 root=Path(__file__).resolve().parent.parent
 html=(root/'index.html').read_text(encoding='utf-8')
 # Inline only for the about:blank test environment. Production uses local files.
-for topic in ('tn','fibro','psps2','mps','oih','reg'):
+for topic in ('tn','fibro','psps2','mps','oih','reg','cervical','brachial'):
     tag=f'<script src="chapters/{topic}.js"></script>'
     assert tag in html, f'Missing chapter script: {topic}'
     src=(root/'chapters'/f'{topic}.js').read_text(encoding='utf-8')
@@ -69,9 +69,9 @@ with sync_playwright() as p:
         page.set_content(html,wait_until='load')
         page.wait_for_timeout(50)
         ck(f'{device}: landing visible',page.locator('#homeView').is_visible() and not page.locator('#lessonView').is_visible())
-        ck(f'{device}: nine available courses',page.locator('#homeFeatured .featured-card').count()==9)
+        ck(f'{device}: eleven available courses',page.locator('#homeFeatured .featured-card').count()==11)
         ck(f'{device}: 26 catalog topics',page.locator('#homeCatalog .topic-card').count()==26)
-        ck(f'{device}: exactly 17 planned topics',page.locator('#homeCatalog .topic-card:not(.live)').count()==17)
+        ck(f'{device}: exactly 15 planned topics',page.locator('#homeCatalog .topic-card:not(.live)').count()==15)
         boxes=[page.locator('.home-step').nth(i).bounding_box() for i in range(4)]
         ck(f'{device}: four-step balanced layout',len(set(round(b['y']) for b in boxes))==(1 if width>=720 else 2))
         ck(f'{device}: home-step equal widths',max(b['width'] for b in boxes)-min(b['width'] for b in boxes)<2)
@@ -202,6 +202,34 @@ with sync_playwright() as p:
             doi_links=page.locator('#stageContent .paper-card a.paper-doi')
             ck(f'{device}: {evidence_id} five DOI links',doi_links.count()==5 and all((doi_links.nth(n).get_attribute('href') or '').startswith('https://doi.org/') for n in range(5)))
         page.locator('#homeOpen').click()
+        # New anatomy courses: preserve existing nine topics and storage formats.
+        for anatomy_id, default_node, second_node in [
+            ('cervical','cp-sensory','cp-ansa'),
+            ('brachial','bp-roots','bp-trunks')
+        ]:
+            page.evaluate("(id) => { location.hash = '#/topic/' + id }",anatomy_id)
+            page.wait_for_timeout(35)
+            ck(f'{device}: {anatomy_id} 10 modules',page.locator('#navList .nav-item').count()==10 and page.locator('#lessonView').is_visible())
+            page.locator('#navList button[data-nav="1"]').click()
+            page.locator('#nextBtn').click()
+            ck(f'{device}: {anatomy_id} six atlas nodes',page.locator('#stageContent .mechanism-button').count()==6)
+            ck(f'{device}: {anatomy_id} atlas PHN grid',atlas_layout_ok(page,width))
+            ck(f'{device}: {anatomy_id} default node',page.locator(f'[data-mech="{default_node}"]').get_attribute('class').find('active')!=-1)
+            page.locator(f'[data-mech="{second_node}"]').click()
+            ck(f'{device}: {anatomy_id} detail selectable',page.locator(f'[data-mech="{second_node}"]').get_attribute('class').find('active')!=-1 and page.locator('.mech-head h3').count()==1)
+            page.locator('#navList button[data-nav="8"]').click()
+            page.locator('#nextBtn').click()
+            panel=page.locator('#stageContent details.paper-collection')
+            ck(f'{device}: {anatomy_id} five-paper panel',panel.count()==1)
+            panel.locator('summary').click()
+            ck(f'{device}: {anatomy_id} five original DOI cards',page.locator('#stageContent .paper-card').count()==5 and page.locator('#stageContent a.paper-doi').count()==5)
+            page.locator('#navList button[data-nav="9"]').click()
+            page.locator('#stageNav button[data-step="2"]').click()
+            ck(f'{device}: {anatomy_id} five clinical cases',page.locator('#stageContent .reveal-btn').count()==5)
+            page.locator('#stageContent .reveal-btn').first.click()
+            ck(f'{device}: {anatomy_id} answer reveal works',page.locator('#stageContent .reveal.open').count()==1)
+            page.locator('#homeOpen').click()
+            ck(f'{device}: {anatomy_id} return home',page.locator('#homeView').is_visible())
         page.locator('#homeFeatured [data-home-topic="basics"]').click()
         ck(f'{device}: basics 4 guided modules',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==4)
         page.locator('#homeOpen').click()
