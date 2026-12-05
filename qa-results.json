@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-12-05",
   "source": "GitHub Actions Playwright Chromium",
-  "run_id": 44702850600,
-  "run_url": "https://github.com/tad820423NTU/pain_learning/actions/runs/44702850600",
-  "passed": 285,
+  "run_id": 47467740458,
+  "run_url": "https://github.com/tad820423NTU/pain_learning/actions/runs/47467740458",
+  "passed": 345,
   "failed": 0,
   "checks": [
     {
@@ -11,7 +11,7 @@
       "pass": true
     },
     {
-      "check": "desktop: nine available courses",
+      "check": "desktop: eleven available courses",
       "pass": true
     },
     {
@@ -19,7 +19,7 @@
       "pass": true
     },
     {
-      "check": "desktop: exactly 17 planned topics",
+      "check": "desktop: exactly 15 planned topics",
       "pass": true
     },
     {
@@ -367,6 +367,86 @@
       "pass": true
     },
     {
+      "check": "desktop: cervical 10 modules",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial 10 modules",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical default node",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial default node",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical detail selectable",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial detail selectable",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "desktop: cervical return home",
+      "pass": true
+    },
+    {
+      "check": "desktop: brachial return home",
+      "pass": true
+    },
+    {
       "check": "desktop: basics 4 guided modules",
       "pass": true
     },
@@ -383,7 +463,7 @@
       "pass": true
     },
     {
-      "check": "tablet: nine available courses",
+      "check": "tablet: eleven available courses",
       "pass": true
     },
     {
@@ -391,7 +471,7 @@
       "pass": true
     },
     {
-      "check": "tablet: exactly 17 planned topics",
+      "check": "tablet: exactly 15 planned topics",
       "pass": true
     },
     {
@@ -739,6 +819,86 @@
       "pass": true
     },
     {
+      "check": "tablet: cervical 10 modules",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial 10 modules",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical default node",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial default node",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical detail selectable",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial detail selectable",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "tablet: cervical return home",
+      "pass": true
+    },
+    {
+      "check": "tablet: brachial return home",
+      "pass": true
+    },
+    {
       "check": "tablet: basics 4 guided modules",
       "pass": true
     },
@@ -755,7 +915,7 @@
       "pass": true
     },
     {
-      "check": "mobile: nine available courses",
+      "check": "mobile: eleven available courses",
       "pass": true
     },
     {
@@ -763,7 +923,7 @@
       "pass": true
     },
     {
-      "check": "mobile: exactly 17 planned topics",
+      "check": "mobile: exactly 15 planned topics",
       "pass": true
     },
     {
@@ -1111,6 +1271,86 @@
       "pass": true
     },
     {
+      "check": "mobile: cervical 10 modules",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial 10 modules",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial six atlas nodes",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial atlas PHN grid",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical default node",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial default node",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical detail selectable",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial detail selectable",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial five-paper panel",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial five original DOI cards",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial five clinical cases",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial answer reveal works",
+      "pass": true
+    },
+    {
+      "check": "mobile: cervical return home",
+      "pass": true
+    },
+    {
+      "check": "mobile: brachial return home",
+      "pass": true
+    },
+    {
       "check": "mobile: basics 4 guided modules",
       "pass": true
     },
@@ -1149,5 +1389,5 @@
   ],
   "full_medical_review_completed": false,
   "live_pages_browser_check_completed": false,
-  "scope": "CI testing: 3 viewport sizes, seven evidence panels × five article cards, metadata/findings/limits and original DOI link checks; uses inlined local chapter scripts and in-memory localStorage shim."
+  "scope": "CI across 1440/768/390px viewports. Two anatomy courses tested for 10 chapters, 6 atlas nodes and geometry, click interactions, 5 original DOI article cards, five board cases and answer reveal. Original 9-topic regression preserved. Test-only in-memory localStorage shim."
 }
