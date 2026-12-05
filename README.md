@@ -18,6 +18,8 @@
 - [Brachial Plexus｜10 單元](https://tad820423ntu.github.io/pain_learning/#/topic/brachial)：C5–T1 → roots/trunks/divisions/cords、神經定位、四種 block levels
 - [Pain neurobiology｜4 單元](https://tad820423ntu.github.io/pain_learning/#/topic/basics)：共同機轉入門
 
+Cervical / Brachial Plexus 採自由閱讀的 Anatomy Atlas：先看原始文獻圖與超音波，再閱讀完整單元及 block 應用，不強制四階段解鎖。其他主題維持原流程。
+
 主題首頁支援搜尋和分類。桌機四個學習步驟等寬排成同一列，手機 2×2。閱讀進度與個人筆記僅存在當前瀏覽器 localStorage，沒有帳號與跨裝置同步。
 
 ## 一句話製作新章

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 · Anatomy Atlas free reading
+- Cervical / brachial: image-first atlas, direct unit navigation, manual completion, original open-access figures and block references. Existing chapter data and storage keys unchanged. Smoke assertions adapted; execution and deployment pending verification.
+
 ## 2026-11-05 — Public preview
 
 - 保留既有 CRPS 12 單元、PHN 13 單元、Pain neurobiology 4 單元。

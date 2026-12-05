@@ -47,7 +47,7 @@
 ### Plexus anatomy 教材固定驗收規格（2026-12-05）
 
 - 每篇依 Notion 既有十章架構：region、roots & branches、variations、motor/sensory innervation、localization、ultrasound、regional blocks & safety、clinical integration、五篇 DOI evidence cards、五題 single-best-answer 臨床案例。中英並列，英文術語優先，避免把 cervical plexus C1–C4 與 brachial plexus C5–T1 混淆。
-- 網站維持每章四階段、六個可點選 Anatomy Atlas（PHN 兩欄版型）、五張摺疊文章卡及五題答案隱藏的病例。學習者需順序解鎖階段；測試不得直接強制跳到未解鎖步驟。
+- 解剖章使用自由閱讀 Anatomy Atlas：優先顯示經授權原圖、真實超音波及來源、圖說和臨床 block 對照；不需順序解鎖。保留六個可點選 Anatomy Atlas、五張摺疊文章卡及五題答案隱藏的病例。其他疾病仍維持四階段。
 - 解剖變異頻率需有 study denominator；regional anesthesia 的 phrenic、bleeding、pleural、LAST 風險與外科牽拉要分別辨認。RCTS 只在其 study population / intervention / endpoint 範圍內解讀。
 - Notion 完成設為「待精讀」，掌握度和複習輪次保持原值，不以建立教材認列已讀。其他課程、不相關 HTML/CSS/原有儲存鍵維持不變。
 
