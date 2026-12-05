@@ -5,7 +5,7 @@
 - **Scope/coverage**：兩篇各 10 章 Notion 正文、10×4 interactive steps、6 個可展開 Anatomy Atlas、5 篇連 DOI original paper cards、5 題考試情境題/隱藏答案；Notion 兩篇回讀 10/6/5/5，狀態待精讀、掌握度未評估。
 - **Cross-topic safety**：cervical C1–C4 與 phrenic C3–C5、brachial C5–T1，分別呈現 upper limb cutaneous overlap（C3–C4 supraclavicular、T2 intercostobrachial）與 block coverage differences；避免 cervical supraclavicular cutaneous vs brachial supraclavicular approach 同名混淆。
 - **Key evidence**：Jarvis 2023 BJA Educ `10.1016/j.bjae.2022.11.008`；Opperer 2022 RAPM `10.1136/rapm-2021-102851`（45 patients, superficial/intermediate/deep phrenic excursion），Riazi 2008 BJA `10.1093/bja/aen229`（5 vs 20 mL ISB），Kim 2019 Anesthesiology `10.1097/ALN.0000000000002841`（STB vs ISB）。各 paper card 都有研究方法、結果、限制及臨床意義。
-- **Current QA**：已擴充 browser smoke test 並保留原有 285 項；新的兩篇各測 10 個環節 × 3 viewport，共預計 **345 checks**。首次驗收因 test 嘗試直接進入未開放的閱讀階段失敗，已只修正測試步進，不改產品設計。實際是否通過須看最新 GitHub Actions。
+- **Current QA**：已擴充 browser smoke test 並保留原有 285 項；新的兩篇各測 10 個環節 × 3 viewport，共預計 **345 checks**。首次驗收因 test 嘗試直接進入未開放的閱讀階段失敗，已只修正測試步進，不改產品設計。2026-12-05 run #47467740458 已完成 **345 通過、0 失敗**，並驗證新舊課程可正常導航。
 - **Limitations**：部分 anatomy variations 未引入 frequency，因缺乏可靠 denominator；未取得 Bonica 原書全文，不宣稱逐頁核對或原圖授權。尚未完成臨床專家全面逐句審核，也未測真實患者情境／所有設備瀏覽器。
 
 ---
