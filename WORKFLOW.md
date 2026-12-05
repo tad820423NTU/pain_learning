@@ -6,7 +6,7 @@
 
 ## A. 指令如何解讀
 
-- 「幫我做新的一章」：先讀取 Notion「一直複習」資料表當下排序及 GitHub 最新內容，選下一個尚未完成的正式章節。目前疼痛疾病／藥理／法規八大正式主題 CRPS、PHN、TN、PSPS2、Fibromyalgia、MPS、Opioid tolerance & OIH、Taiwan opioid regulation 皆有互動教材。下一個依 Notion 已確認順序的未完成主題候選為 Cervical Plexus（神經肌肉解剖）。；每次仍以最新資料為準。
+- 「幫我做新的一章」：先讀取 Notion「一直複習」資料表當下排序及 GitHub 最新內容，選下一個尚未完成的正式章節。目前疼痛疾病／藥理／法規八大正式主題 CRPS、PHN、TN、PSPS2、Fibromyalgia、MPS、Opioid tolerance & OIH、Taiwan opioid regulation 皆有互動教材。神經肌肉解剖已完成 Cervical Plexus、Brachial Plexus（均有十章 Notion 正文及公開互動教材）。下一個依 Notion 已確認順序的未完成主題候選為 Lumbar Plexus；每次仍以最新資料為準。
 - 「幫我做 XXX」：指定主題優先，避免重複建立既有 Notion 頁面。
 - 「幫我補強 XXX 的致病機轉」：只修改所指定的內容，保留其餘資料、個人標記和閱讀進度。
 - 遇到不能查證的數據、工具權限不足或發布失敗，立即標示阻礙，不可宣稱完成。
@@ -43,6 +43,13 @@
 - 內容從 Notion 對應的 Paper 1–5 原始證據卡同步，並針對 DOI / bibliographic metadata 查核。若尚未獲得可信來源核實，標示待查，不編造 effect size、作者或 DOI。
 - **Taiwan Opioid Regulation** 以官方法源與國際政策文件為主，無 DOI 的來源不能硬加 DOI；**Pain Neurobiology** 基礎導讀不強制五篇文章。
 - 視覺調整不得改動教學其他四階段、講義正文、使用者學習進度或 Notion 學習狀態。GitHub Actions 必須檢查各主題五張 article cards、可展開、標題/研究類型/結果/限制及每張 DOI 超連結。
+
+### Plexus anatomy 教材固定驗收規格（2026-12-05）
+
+- 每篇依 Notion 既有十章架構：region、roots & branches、variations、motor/sensory innervation、localization、ultrasound、regional blocks & safety、clinical integration、五篇 DOI evidence cards、五題 single-best-answer 臨床案例。中英並列，英文術語優先，避免把 cervical plexus C1–C4 與 brachial plexus C5–T1 混淆。
+- 網站維持每章四階段、六個可點選 Anatomy Atlas（PHN 兩欄版型）、五張摺疊文章卡及五題答案隱藏的病例。學習者需順序解鎖階段；測試不得直接強制跳到未解鎖步驟。
+- 解剖變異頻率需有 study denominator；regional anesthesia 的 phrenic、bleeding、pleural、LAST 風險與外科牽拉要分別辨認。RCTS 只在其 study population / intervention / endpoint 範圍內解讀。
+- Notion 完成設為「待精讀」，掌握度和複習輪次保持原值，不以建立教材認列已讀。其他課程、不相關 HTML/CSS/原有儲存鍵維持不變。
 
 ## D. 統整和網站發布
 
