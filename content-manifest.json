@@ -1,5 +1,5 @@
 {
-  "release_date": "2026-11-15",
+  "release_date": "2026-12-05",
   "release_stage": "public-preview",
   "public_medical_validation": "key-claims-checked_full-review-pending",
   "content": [
@@ -74,6 +74,28 @@
       "notion_status": "待精讀"
     },
     {
+      "id": "cervical",
+      "name": "Cervical Plexus",
+      "status": "guided-lessons-available; clinician-review-pending",
+      "modules": 10,
+      "learning_stages_each": 4,
+      "interactive_mechanisms": 6,
+      "evidence_papers": 5,
+      "board_cases": 5,
+      "notion_status": "待精讀"
+    },
+    {
+      "id": "brachial",
+      "name": "Brachial Plexus",
+      "status": "guided-lessons-available; clinician-review-pending",
+      "modules": 10,
+      "learning_stages_each": 4,
+      "interactive_mechanisms": 6,
+      "evidence_papers": 5,
+      "board_cases": 5,
+      "notion_status": "待精讀"
+    },
+    {
       "id": "basics",
       "name": "Pain Neurobiology",
       "status": "introductory-guided-lessons",
@@ -82,18 +104,19 @@
     }
   ],
   "quality_gates": {
-    "browser_automated_tests": "2026-11-20 GitHub Actions run 44702850600: 285 passed, 0 failed; 35 evidence cards tested at 3 viewport widths",
+    "browser_automated_tests": "345 Playwright checks newly defined; awaiting successful run",
     "critical_evidence_cross_checks": "Prior nine historical checks + PSPS/MPS key claim-level source verification (see QA_REPORT.md); full clinician review pending",
     "entire_content_clinician-reviewed": false,
     "entire_content_clinician_reviewed": false,
-    "mechanism_atlas_layout": "PHN-style 2 columns at >520px, 1 column <=520px; 8 atlases geometry checked"
+    "mechanism_atlas_layout": "PHN-style 2 columns at >520px, 1 column <=520px; 8 atlases geometry checked",
+    "anatomy_source_cross_checks": "Cervical and brachial plexus: core roots / branches, 10 selected publications and key RCT population/effect claims reviewed; full independent expert review pending"
   },
   "notion_sync": "manual, assisted through ChatGPT; no automatic synchronisation",
   "homepage": {
     "enabled": true,
     "catalog_topics": 26,
-    "available_interactive_topics": 9,
-    "planned_topics": 17,
+    "available_interactive_topics": 11,
+    "planned_topics": 15,
     "shareable_routes": [
       "#/topic/crps",
       "#/topic/phn",
@@ -103,11 +126,13 @@
       "#/topic/mps",
       "#/topic/oih",
       "#/topic/reg",
+      "#/topic/cervical",
+      "#/topic/brachial",
       "#/topic/basics"
     ]
   },
   "workflow_file": "WORKFLOW.md",
-  "last_ui_update": "2026-11-20",
+  "last_ui_update": "2026-12-05",
   "regulatory_source_checked": "TFDA 2022, Taiwan Controlled Drugs Act, CDC 2022, Canada 2017, NICE NG193 2021; checked 2026-11-15; verify before actual prescribing",
   "evidence_cards": {
     "topic_ids": [
