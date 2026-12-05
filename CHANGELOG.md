@@ -60,3 +60,11 @@
 - 保留所有既有 DOI 及其他教材、機轉、章節順序、筆記與進度鍵。Taiwan Opioid Regulation 及 Pain Neurobiology 沒有改動。
 - 新增 evidence-card 專屬 CSS 與三種尺寸的文章展開／完整性／連結回歸測試；修復 CRPS P 值 less-than 比較符號的字元跳脫錯誤。
 - [GitHub Actions run #44702850600](https://github.com/tad820423NTU/pain_learning/actions/runs/44702850600) 驗證 **285/285 通過**；不是新的全篇醫學專家審查。
+ 
+## 2026-12-05 — Cervical Plexus and Brachial Plexus
+
+- 依「一直複習」原十章解剖學大綱，完成兩篇 Notion 正式正文，分別均為十章、六個 anatomy deep-dive 節點、五篇 DOI evidence papers、五道摺疊答案的臨床情境題，學習狀態「待精讀」、掌握度仍「未評估」。
+- GitHub 新增 `chapters/cervical.js` 和 `chapters/brachial.js`，每篇 10 個單元 × 四階段、六個可點選的 Anatomy Atlas、五張文獻卡、五題學習後病例答題。
+- 首頁從 9 個升為 11 個可學習主題，規劃中由 17 降為 15，公開深連結 `#/topic/cervical` 和 `#/topic/brachial`。
+- 解剖與臨床證據來源包含 Jarvis et al. 2023、Opperer et al. 2022 頸叢深度及 phrenic RCT；Riazi 2008、Kim 2019 臂叢 block 與 diaphragm RCT，並根據 ASRA safety 指引作適用範圍的註記。
+- 原有 9 個課程內容、學習進度 storage keys 與個人筆記均保留。上線為公開試讀，尚未完成獨立臨床專家逐句審核。
