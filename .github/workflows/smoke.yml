@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'chapters/**'
       - 'tests/**'
+      - 'media/atlas/**'
       - '.github/workflows/smoke.yml'
   workflow_dispatch:
 
@@ -34,6 +35,9 @@ jobs:
       - name: Check external figures independently of browser tests
         if: always()
         run: python tests/check_figures.py
+      - name: Audit DOI and PMID metadata
+        if: always()
+        run: python tests/check_references.py
       - name: Keep browser checks, previews and figure credits
         if: always()
         uses: actions/upload-artifact@v4
