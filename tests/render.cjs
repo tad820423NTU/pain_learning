@@ -39,3 +39,11 @@ assert.equal(storage.size,26);
 assert(storage.has('pain-study-room-crps-v1'));
 assert(read("clean('crps',{current:1,steps:{1:2},done:[0],notes:{1:'old'}}).notes[1]==='old'"));
 assert.throws(()=>read("clean('crps',{current:1,steps:{},done:[0],notes:{},answers:{9:1}},true)"));
+assert.equal(read("Object.keys(discussions).length"),16);
+for(const [k,rows] of Object.entries(read('pathways'))){
+ for (const r of rows) {
+  const zh=read("branchZh("+JSON.stringify(r[1])+")");
+  assert(zh&&read("searchText(topic('"+k+"'))").includes(zh),k+r[1]);
+ }
+}
+assert(read("searchText(topic('lumbar')).includes('股外側皮神經')"));

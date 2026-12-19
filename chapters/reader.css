@@ -161,3 +161,19 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,
 .atlas-figure>a:not(.source-fallback){cursor:zoom-in}
 .atlas-figures>.atlas-figure:only-child{grid-column:1/-1}
 #imageIndex{font-size:14px;font-variant-numeric:tabular-nums}
+.home-hero>div{position:relative;z-index:1}
+#comparison .table-scroll table{table-layout:fixed;min-width:0;width:100%}
+#comparison .table-scroll tr>*:first-child{width:15%}
+@media(max-width:720px){
+ #comparison .table-scroll tr>*{min-width:0;padding:9px 6px}
+ #comparison .table-scroll tr>*:first-child{width:42px}
+ .home-hero:before{right:-222px;top:-191px}
+ .study-tabs button{flex:1 1 29%;white-space:nowrap;padding:10px 6px}
+}
+.case-thread{background:#f7f4ed;border-left:4px solid #c59a61;border-radius:0 14px 14px 0;padding:16px 22px;margin:16px 0 20px}
+.case-thread p{margin:8px 0 12px}
+.case-thread summary{font-size:15px;font-weight:750;color:#315961;cursor:pointer}
+.case-thread .crumb{color:#7c5729}
+.proof{font-size:14px}
+.proof h4{font-weight:650;color:#284957;margin:0 0 8px;line-height:1.5}
+.proof a{font-size:13px}

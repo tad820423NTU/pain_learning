@@ -64,8 +64,8 @@ el('importFile').onchange=async e=>{
   status.textContent='已匯入 '+batch.length+' 個主題。';renderHome();
  }catch{status.textContent='匯入失敗，請檢查備份格式及瀏覽器儲存空間。'}
 };
-const aliases={tn:'TN 三叉',mps:'MPS 觸發點 激痛點',psps:'PSPS2',fibro:'FM 纖維肌痛',neuropathy:'DPN 糖尿病神經痛',reg:'台灣 臺灣 管制藥品 醫學法律 醫療法律 TFDA MEDD 處方',sij:'SIJ 薦髂 骶髂',facet:'腰椎 小面關節 內側支 medial branch radiofrequency 射頻消融',acute:'PCA 術後 多模式止痛',lbp:'腰痛 坐骨神經痛 sciatica',cancer:'BTcP 爆發痛 突發痛',headache:'migraine 偏頭痛 ON',glossopharyngeal:'GPN CN IX',neuraxial:'硬膜外 抗凝 凝血 LAST epidural spinal',oih:'opioid-induced hyperalgesia 藥物比較 戒斷',basics:'placebo nocebo 安慰劑 dorsal horn',peripheral:'腕隧道 尺神經 足下垂',lumbar:'閉孔神經 股神經 LFCN',sacral:'陰部神經 坐骨神經',cervical:'頸叢 頸神經 皮支',brachial:'臂叢 臂神經 麻醉'};
-const searchText=t=>[t.title,t.subtitle,t.group,names[t.id],aliases[t.id],...(pathways[t.id]||[]).flat(),...topicModules[t.id].map(m=>m.title)].join(' ').toLowerCase();
+const aliases={tn:'TN 三叉',mps:'MPS 觸發點 激痛點',psps:'PSPS2',fibro:'FM 纖維肌痛',neuropathy:'DPN 糖尿病神經痛',reg:'台灣 臺灣 管制藥品 醫學法律 醫療法律 TFDA MEDD 處方',sij:'SIJ 薦髂 骶髂',facet:'腰椎 小面關節 內側支 medial branch radiofrequency 射頻消融',acute:'PCA 術後 多模式止痛',lbp:'腰痛 坐骨神經痛 sciatica',cancer:'BTcP 爆發痛 突發痛',headache:'migraine 偏頭痛 ON',glossopharyngeal:'GPN CN IX',neuraxial:'硬膜外 抗凝 凝血 LAST epidural spinal',oih:'opioid-induced hyperalgesia 藥物比較 戒斷',basics:'placebo nocebo 安慰劑 dorsal horn',peripheral:'腕隧道 尺神經 足下垂 LFCN 腓總神經 peroneal',lumbar:'閉孔神經 股神經 LFCN',sacral:'陰部神經 坐骨神經 peroneal 後股皮神經 上臀神經 下臀神經',cervical:'頸叢 頸神經 皮支 橫膈神經 大耳神經 小枕神經',brachial:'臂叢 臂神經 麻醉'};
+const searchText=t=>[t.title,t.subtitle,t.group,names[t.id],aliases[t.id],...(pathways[t.id]||[]).flatMap(r=>[...r,branchZh(r[1])]),...topicModules[t.id].map(m=>m.title)].join(' ').toLowerCase();
 const normalized=s=>s.toLowerCase().replaceAll('臺','台').replace(/\s+/g,' ').trim();
 const filters={home:'全部',library:'全部'};
 function catalogCard(t){
@@ -369,9 +369,10 @@ function changeFigure(n){
   if(!plates[plate].hidden)break;
  }
  const img=plates[plate],box=img.closest('figure');
- const target=el('largePicture');
- target.src=img.currentSrc||img.src;target.alt=img.alt;
- target.classList.remove('zoomed');
+ const old=el('largePicture'),target=new Image();
+ target.id='largePicture';target.alt=img.alt;target.referrerPolicy='no-referrer';
+ target.onclick=()=>target.classList.toggle('zoomed');
+ old.replaceWith(target);target.src=img.currentSrc||img.src;
  el('imageHeading').textContent=img.alt;
  const details=el('pictureCaption');
  details.replaceChildren(box.querySelector('figcaption p').cloneNode(true),box.querySelector('small').cloneNode(true));
@@ -385,7 +386,7 @@ function changeFigure(n){
 el('closeFigure').onclick=()=>el('figureViewer').close();
 el('priorFigure').onclick=()=>changeFigure(plate-1);
 el('nextFigure').onclick=()=>changeFigure(plate+1);
-el('largePicture').onclick=e=>e.target.classList.toggle('zoomed');
+
 el('figureViewer').onkeydown=e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault();changeFigure(plate+(e.key==='ArrowLeft'?-1:1));

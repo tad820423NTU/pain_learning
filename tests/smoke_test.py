@@ -261,6 +261,12 @@ with sync_playwright() as p:
         page.locator('#homeCatalog [data-home-topic="basics"]').click()
         page.locator('#lessonView').wait_for()
         ck(f'{device}: basics 11 guided modules',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==11)
+        page.locator('.case-thread summary').first.click()
+        ck(f'{device}: opening clinical question',page.locator('.case-thread details[open]').count()==1)
+        page.locator('#modes [data-view="circuit"]').click()
+        page.locator('.circuit button').nth(2).click()
+        page.locator('#navList [data-nav="4"][aria-current="true"]').wait_for()
+        ck(f'{device}: circuit link opens ascending pathway','上行' in page.locator('#chapterTitle').inner_text())
         page.locator('#homeOpen').click()
         page.locator('#homeView').wait_for()
         # Every mode and module, using browser DOM and measuring layout at each viewport.
@@ -304,6 +310,7 @@ with sync_playwright() as p:
                         if(articles.length!==5||!articles.every(a=>a.querySelector('.paper-doi')?.href.startsWith('https://doi.org/') && a.querySelector('.paper-title')?.textContent.trim() && a.querySelector('.paper-finding') && a.querySelector('.paper-limits')))bad.push(label+' references');
                       }
                     }
+                    for(const d of s.querySelectorAll('.proof,.case-thread details'))d.open=true;
                     fits(label);
                   }
                 }
@@ -340,6 +347,8 @@ with sync_playwright() as p:
         ck(f'{device}: local atlas zoom',page.locator('#largePicture.zoomed').count()==1)
         page.keyboard.press('ArrowRight')
         ck(f'{device}: gallery next',page.locator('#imageIndex').inner_text()=='2 / 4')
+        page.locator('#largePicture').evaluate('img=>img.decode()')
+        ck(f'{device}: viewer and caption agree',page.locator('#largePicture').get_attribute('alt')==page.locator('#imageHeading').inner_text())
         page.screenshot(path=str(preview/(device+'-viewer.png')))
         page.keyboard.press('Escape')
         page.locator('#figureViewer').wait_for(state='hidden')

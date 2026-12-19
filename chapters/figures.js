@@ -76,12 +76,12 @@ function diagram(id,active=0,conceal=false){
  <svg class="network" viewBox="0 0 420 ${h}" aria-label="互動支配關係圖">
  ${wires.map(([i,j])=>`<path d="M51 ${ry(j)} C 121 ${ry(j)},107 ${y(i)},181 ${y(i)}" stroke="${active===i?'#c38a47':'#bccdc9'}" fill="none" stroke-width="${i===active?3:1.2}"/>`).join('')}
  ${roots.map((r,j)=>`<rect x="3" y="${ry(j)-15}" width="49" height="30" rx="9" fill="${selected.includes(r)?'#264f5b':'#dde8e4'}"/><text x="27" y="${ry(j)+5}" text-anchor="middle" fill="${selected.includes(r)?'#fff':'#375363'}">${r}</text>`).join('')}
- ${rows.map((r,i)=>`<g data-nerve="${i}" role="button" tabindex="0" aria-label="${conceal?'分支 '+(i+1):r[1]}" aria-pressed="${i===active}"><rect x="175" y="${y(i)-19}" width="241" height="38" rx="9" fill="${active===i?'#2b5d62':'#fff'}" stroke="#99b9b0"/><text x="186" y="${y(i)+5}" style="font-size:${r[1].length>26?12:r[1].length>21?14:15}px" fill="${active===i?'white':'#264650'}">${conceal?'分支 '+(i+1)+'  ·  ?':r[1]}</text></g>`).join('')}</svg>
- <div class="map-answer"><b>${conceal?'由動作與感覺推測分支':rows[active][1]+' · '+rows[active][0]}</b><p>${rows[active][2]} ｜ ${rows[active][3]}</p>${conceal?'':rows[active][4]}</div></div>`;
+ ${rows.map((r,i)=>`<g data-nerve="${i}" role="button" tabindex="0" aria-label="${conceal?'分支 '+(i+1):branchTitle(r[1])}" aria-pressed="${i===active}"><rect x="175" y="${y(i)-19}" width="241" height="38" rx="9" fill="${active===i?'#2b5d62':'#fff'}" stroke="#99b9b0"/><text x="186" y="${y(i)+5}" style="font-size:${r[1].length>26?12:r[1].length>21?14:15}px" fill="${active===i?'white':'#264650'}">${conceal?'分支 '+(i+1)+'  ·  ?':r[1]}</text></g>`).join('')}</svg>
+ <div class="map-answer"><b>${conceal?'由動作與感覺推測分支':branchTitle(rows[active][1])+' · '+rows[active][0]}</b><p>${rows[active][2]} ｜ ${rows[active][3]}</p>${conceal?'':rows[active][4]}</div></div>`;
 }
 function compareTable(id,a=0,b=1){
- const r=pathways[id];return `<div class="pair">${[a,b].map((idx,n)=>`<label>對照 ${n?'B':'A'}<select data-compare="${n}">${r.map((x,i)=>`<option value="${i}" ${idx===i?'selected':''}>${x[1]}</option>`).join('')}</select></label>`).join('')}</div>
- ${tabulate(['項目',r[a][1],r[b][1]],['根別','動作','感覺','定位'].map((t,i)=>[t,r[a][[0,2,3,4][i]],r[b][[0,2,3,4][i]]]))}`;
+ const r=pathways[id];return `<div class="pair">${[a,b].map((idx,n)=>`<label>對照 ${n?'B':'A'}<select data-compare="${n}">${r.map((x,i)=>`<option value="${i}" ${idx===i?'selected':''}>${branchTitle(x[1])}</option>`).join('')}</select></label>`).join('')}</div>
+ ${tabulate(['項目',branchTitle(r[a][1]),branchTitle(r[b][1])],['根別','動作','感覺','定位'].map((t,i)=>[t,r[a][[0,2,3,4][i]],r[b][[0,2,3,4][i]]]))}`;
 }
 function compare(id){
  return `<section class="atlas-gallery"><h3>兩兩比較</h3><p>${id==='dermatomes'?'感覺欄為皮節代表區，動作欄列主要肌節。':'選擇兩條神經，找出能區分它們的保留動作。'}</p><div id="comparison">${compareTable(id)}</div></section>`;

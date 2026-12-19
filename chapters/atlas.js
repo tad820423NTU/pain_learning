@@ -90,3 +90,15 @@ peripheral:[
  ['選擇性阻斷與損傷風險','先記術前缺損、糖尿病及壓迫風險。區分近端主幹與遠端分支的運動代價、覆蓋和血管關係。','嚴重放射痛、異常阻力或看不清目標時停止並重新評估。局麻總量需涵蓋所有施作部位。','新缺損進展或超過預期恢復，緊急排除血腫、腔室壓力、缺血和外在壓迫。','保留基線與時間紀錄，避免草率歸因。'],
  ['足下垂的定位順序','先測內翻、外翻與蹠屈，再查膝屈、髖外展及背痛。臥床或截石姿勢需注意腓骨頸受壓。','查踝足矯具及跌倒需求，進行性無力或可疑腫塊需加速專科評估。','足下垂加髖外展無力，純腓總神經病無法涵蓋全部異常。','關鍵是多測一個超出原假說的動作。']
 ]};
+
+// Shared vocabulary for the map, reader search and glossary.
+const branchLabels={
+ 'Lesser occipital':'枕小神經','Great auricular':'耳大神經','Transverse cervical':'頸橫神經','Supraclavicular':'鎖骨上神經','Ansa cervicalis':'頸袢','Phrenic':'膈神經',
+ 'Axillary':'腋神經','Musculocutaneous':'肌皮神經','Radial':'橈神經','Median':'正中神經','Ulnar':'尺神經','Long thoracic':'長胸神經',
+ 'Iliohypogastric':'髂腹下神經','Ilioinguinal':'髂腹股溝神經','Genitofemoral':'生殖股神經','Lateral femoral cutaneous':'股外側皮神經','Femoral':'股神經','Obturator':'閉孔神經',
+ 'Superior gluteal':'臀上神經','Inferior gluteal':'臀下神經','Tibial division':'脛神經分部','Common fibular division':'腓總神經分部','Posterior femoral cutaneous':'股後皮神經','Pudendal':'陰部神經',
+ 'Deep fibular':'腓深神經','Superficial fibular':'腓淺神經','Tibial':'脛神經','Saphenous':'隱神經','Sural':'腓腸神經',
+ 'Median / ulnar':'正中與尺神經','Iliopsoas':'髂腰肌','Femoral / tibial':'股與脛神經','Sciatic':'坐骨神經','Sacral':'薦髓節段'
+};
+const branchZh=s=>branchLabels[s.split(' · ').at(-1)];
+const branchTitle=s=>s+'（'+branchZh(s)+'）';

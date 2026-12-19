@@ -95,3 +95,9 @@ terms.push(...[
  ['LFCN','股外側皮神經','Lateral femoral cutaneous nerve，L2–3 為主，純感覺。'],
  ['SCS','脊髓刺激','Spinal cord stimulation，評估需同看功能、風險和對照條件。']
 ]);
+
+for(const [name,zh] of Object.entries(branchLabels)){
+ const r=Object.values(pathways).flat().find(v=>v[1]===name);
+ if(!r||terms.some(t=>t[1]===zh))continue;
+ terms.push([name,zh,r[0]+' · '+r[2]+' ｜ '+r[3]+'。'+r[4]]);
+}
