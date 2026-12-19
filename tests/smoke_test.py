@@ -1,35 +1,29 @@
-"""Homepage + content regression checks for the public Pain Study Room.
-
-Run from repository root: python tests/smoke_test.py
-Requires playwright and Chromium. The tool-only browser disallows direct
-navigation, so page.set_content uses an in-memory localStorage shim.
-This exercises application persistence logic, not production storage policy.
-"""
+"""Serve the actual site locally and test it in isolated Chromium profiles."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
 
 root=Path(__file__).resolve().parent.parent
 html=(root/'index.html').read_text(encoding='utf-8')
-# Inline only for the about:blank test environment. Production uses local files.
-for topic in ('tn','fibro','psps2','mps','oih','reg','cervical','brachial'):
-    tag=f'<script src="chapters/{topic}.js"></script>'
-    assert tag in html, f'Missing chapter script: {topic}'
-    src=(root/'chapters'/f'{topic}.js').read_text(encoding='utf-8')
-    html=html.replace(tag,'<script>'+src+'</script>',1)
-shim="""<script>
-window.__testStorage={};
-Object.defineProperty(window,'localStorage',{configurable:true,value:{
-getItem(k){return window.__testStorage[k]??null},
-setItem(k,v){window.__testStorage[k]=String(v)},
-removeItem(k){delete window.__testStorage[k]}
-}});
-</script>"""
-assert "<script>\n'use strict';" in html
-html=html.replace("<script>\n'use strict';",shim+"<script>\n'use strict';",1)
+app=html+'\n'.join((root/path).read_text(encoding='utf-8') for path in re.findall(r'<script src="(chapters/[^"]+)"',html))
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/index.html'
 checks=[]
+preview=root/'qa-preview'
+preview.mkdir(exist_ok=True)
 
 def ck(name,condition):
     checks.append({'check':name,'pass':bool(condition)})
@@ -59,19 +53,22 @@ def atlas_layout_ok(page,width):
 
 with sync_playwright() as p:
     opts={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage']}
-    if os.path.exists('/usr/bin/chromium'):opts['executable_path']='/usr/bin/chromium'
+    if os.getenv('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
     browser=p.chromium.launch(**opts)
     for width,device in [(1440,'desktop'),(768,'tablet'),(390,'mobile')]:
         context=browser.new_context(viewport={'width':width,'height':900})
         page=context.new_page()
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.set_content(html,wait_until='load')
+        page.set_default_timeout(7000)
+        page.route('https://**/*',lambda route:route.abort())
+        page.goto(url,wait_until='domcontentloaded')
         page.wait_for_timeout(50)
+        page.screenshot(path=str(preview/(device+'-home.png')))
         ck(f'{device}: landing visible',page.locator('#homeView').is_visible() and not page.locator('#lessonView').is_visible())
-        ck(f'{device}: eleven available courses',page.locator('#homeFeatured .featured-card').count()==11)
+        ck(f'{device}: three starting points',page.locator('#homeFeatured .featured-card').count()==3)
         ck(f'{device}: 26 catalog topics',page.locator('#homeCatalog .topic-card').count()==26)
-        ck(f'{device}: exactly 15 planned topics',page.locator('#homeCatalog .topic-card:not(.live)').count()==15)
+        ck(f'{device}: every topic is live',page.locator('#homeCatalog .topic-card:not(.live)').count()==0)
         boxes=[page.locator('.home-step').nth(i).bounding_box() for i in range(4)]
         ck(f'{device}: four-step balanced layout',len(set(round(b['y']) for b in boxes))==(1 if width>=720 else 2))
         ck(f'{device}: home-step equal widths',max(b['width'] for b in boxes)-min(b['width'] for b in boxes)<2)
@@ -81,7 +78,8 @@ with sync_playwright() as p:
         page.locator('button[data-home-group="解剖"]').click()
         ck(f'{device}: anatomy filter',page.locator('#homeCatalog .topic-card').count()==6)
         page.locator('button[data-home-group="全部"]').click()
-        page.locator('#homeFeatured [data-home-topic="crps"]').click()
+        page.locator('#homeCatalog [data-home-topic="crps"]').click()
+        page.locator('#lessonView').wait_for()
         page.wait_for_timeout(50)
         ck(f'{device}: open CRPS and hide home',page.locator('#lessonView').is_visible() and not page.locator('#homeView').is_visible())
         ck(f'{device}: CRPS 12 modules',page.locator('#navList .nav-item').count()==12)
@@ -93,8 +91,10 @@ with sync_playwright() as p:
         page.locator('[data-mech="central"]').click()
         ck(f'{device}: CRPS mechanism detail','central' in page.locator('.mech-head h3').inner_text().lower())
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         ck(f'{device}: return home',page.locator('#homeView').is_visible())
-        page.locator('#homeFeatured [data-home-topic="crps"]').click()
+        page.locator('#homeCatalog [data-home-topic="crps"]').click()
+        page.locator('#lessonView').wait_for()
         page.locator('#navList button[data-nav="0"]').click()
         ck(f'{device}: original notes key survives',page.locator('#noteInput').input_value()=='study-note-persisted')
         page.evaluate("location.hash='#/topic/phn'")
@@ -107,7 +107,9 @@ with sync_playwright() as p:
         page.locator('[data-mech="phn-central"]').click()
         ck(f'{device}: PHN mechanism detail','central' in page.locator('.mech-head h3').inner_text().lower())
         page.locator('#homeOpen').click()
-        page.locator('#homeFeatured [data-home-topic="tn"]').click()
+        page.locator('#homeView').wait_for()
+        page.locator('#homeCatalog [data-home-topic="tn"]').click()
+        page.locator('#lessonView').wait_for()
         ck(f'{device}: TN 12 modules',page.locator('#navList .nav-item').count()==12)
         page.locator('#navList button[data-nav="2"]').click()
         page.locator('#nextBtn').click()
@@ -116,7 +118,9 @@ with sync_playwright() as p:
         page.locator('[data-mech="tn-ephaptic"]').click()
         ck(f'{device}: TN mechanism detail','Ephaptic' in page.locator('.mech-head h3').inner_text())
         page.locator('#homeOpen').click()
-        page.locator('#homeFeatured [data-home-topic="fibro"]').click()
+        page.locator('#homeView').wait_for()
+        page.locator('#homeCatalog [data-home-topic="fibro"]').click()
+        page.locator('#lessonView').wait_for()
         ck(f'{device}: Fibromyalgia 12 modules',page.locator('#navList .nav-item').count()==12)
         page.locator('#navList button[data-nav="2"]').click()
         page.locator('#nextBtn').click()
@@ -125,7 +129,9 @@ with sync_playwright() as p:
         page.locator('[data-mech="fm-small"]').click()
         ck(f'{device}: Fibromyalgia mechanism detail','Small-fiber' in page.locator('.mech-head h3').inner_text())
         page.locator('#homeOpen').click()
-        page.locator('#homeFeatured [data-home-topic="psps"]').click()
+        page.locator('#homeView').wait_for()
+        page.locator('#homeCatalog [data-home-topic="psps"]').click()
+        page.locator('#lessonView').wait_for()
         ck(f'{device}: PSPS 12 modules',page.locator('#navList .nav-item').count()==12)
         page.locator('#navList button[data-nav="2"]').click()
         page.locator('#nextBtn').click()
@@ -135,12 +141,15 @@ with sync_playwright() as p:
         page.locator('[data-mech="ps-scar"]').click()
         ck(f'{device}: PSPS fibrosis mechanism detail', 'fibrosis' in page.locator('.mech-head h3').inner_text().lower())
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         page.evaluate("location.hash='#/topic/psps'")
         page.wait_for_timeout(30)
         ck(f'{device}: PSPS hash route',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==12)
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         ck(f'{device}: PSPS return home',page.locator('#homeView').is_visible())
-        page.locator('#homeFeatured [data-home-topic="mps"]').click()
+        page.locator('#homeCatalog [data-home-topic="mps"]').click()
+        page.locator('#lessonView').wait_for()
         ck(f'{device}: MPS 12 modules',page.locator('#navList .nav-item').count()==12)
         page.locator('#navList button[data-nav="2"]').click()
         page.locator('#nextBtn').click()
@@ -150,12 +159,15 @@ with sync_playwright() as p:
         page.locator('[data-mech="mps-referral"]').click()
         ck(f'{device}: MPS referred pain mechanism detail', 'Referred pain' in page.locator('.mech-head h3').inner_text())
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         page.evaluate("location.hash='#/topic/mps'")
         page.wait_for_timeout(30)
         ck(f'{device}: MPS hash route',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==12)
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         ck(f'{device}: MPS return home',page.locator('#homeView').is_visible())
-        page.locator('#homeFeatured [data-home-topic="oih"]').click()
+        page.locator('#homeCatalog [data-home-topic="oih"]').click()
+        page.locator('#lessonView').wait_for()
         ck(f'{device}: OIH 12 modules',page.locator('#navList .nav-item').count()==12)
         page.locator('#navList button[data-nav="2"]').click()
         page.locator('#nextBtn').click()
@@ -165,25 +177,40 @@ with sync_playwright() as p:
         page.locator('[data-mech="oih-hcn"]').click()
         ck(f'{device}: OIH HCN mechanism detail','HCN2' in page.locator('.mech-head h3').inner_text())
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         page.evaluate("location.hash='#/topic/oih'")
         page.wait_for_timeout(30)
         ck(f'{device}: OIH deep link',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==12)
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         ck(f'{device}: OIH return home',page.locator('#homeView').is_visible())
-        page.locator('#homeFeatured [data-home-topic="reg"]').click()
+        page.locator('#homeCatalog [data-home-topic="reg"]').click()
+        page.locator('#lessonView').wait_for()
+        page.locator('#modes [data-view="learn"]').click()
+        page.locator('#navList button[data-nav="12"]').wait_for()
         ck(f'{device}: Regulation 13 modules',page.locator('#navList .nav-item').count()==13)
         page.locator('#navList button[data-nav="2"]').click()
-        page.locator('#nextBtn').click()
         ck(f'{device}: Regulation six policy nodes',page.locator('.mechanism-button').count()==6)
         ck(f'{device}: Regulation PHN-style atlas layout',atlas_layout_ok(page,width))
         ck(f'{device}: Regulation default hierarchy', 'Regulatory hierarchy' in page.locator('.mech-head h3').inner_text())
         page.locator('[data-mech="reg-days"]').click()
         ck(f'{device}: Regulation time limits','Clinical duration' in page.locator('.mech-head h3').inner_text())
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         page.evaluate("location.hash='#/topic/reg'")
         page.wait_for_timeout(30)
-        ck(f'{device}: Regulation deep link',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==13)
+        ck(f'{device}: Regulation deep link',page.locator('.scenario-grid [data-scenario]').count()==8)
+        page.locator('[data-scenario="3"]').click()
+        page.screenshot(path=str(preview/(device+'-reg.png')))
+        ck(f'{device}: lost drugs case','藥品遺失' in page.locator('.scenario').inner_text())
+        page.locator('#modes [data-view="rules"]').click()
+        page.locator('#lawSearch').fill('貼片')
+        ck(f'{device}: search guidance',0<page.locator('#lawList .rule').count()<14)
+        page.locator('#lawSearch').fill('')
+        page.locator('[data-law="法律義務"]').click()
+        ck(f'{device}: legal hierarchy',page.locator('#lawList .rule').count()==3)
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         ck(f'{device}: Regulation return home',page.locator('#homeView').is_visible())
         # Seven literature panels (five articles each), while regulation and basics stay unchanged.
         for evidence_id, evidence_index in [('crps',10),('phn',11),('tn',10),
@@ -202,6 +229,7 @@ with sync_playwright() as p:
             doi_links=page.locator('#stageContent .paper-card a.paper-doi')
             ck(f'{device}: {evidence_id} five DOI links',doi_links.count()==5 and all((doi_links.nth(n).get_attribute('href') or '').startswith('https://doi.org/') for n in range(5)))
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
         # New anatomy courses: preserve existing nine topics and storage formats.
         for anatomy_id, default_node, second_node in [
             ('cervical','cp-sensory','cp-ansa'),
@@ -228,23 +256,136 @@ with sync_playwright() as p:
             page.locator('#stageContent .reveal-btn').first.click()
             ck(f'{device}: {anatomy_id} answer reveal works',page.locator('#stageContent .reveal.open').count()==1)
             page.locator('#homeOpen').click()
+            page.locator('#homeView').wait_for()
             ck(f'{device}: {anatomy_id} return home',page.locator('#homeView').is_visible())
-        page.locator('#homeFeatured [data-home-topic="basics"]').click()
-        ck(f'{device}: basics 4 guided modules',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==4)
+        page.locator('#homeCatalog [data-home-topic="basics"]').click()
+        page.locator('#lessonView').wait_for()
+        ck(f'{device}: basics 11 guided modules',page.locator('#lessonView').is_visible() and page.locator('#navList .nav-item').count()==11)
         page.locator('#homeOpen').click()
+        page.locator('#homeView').wait_for()
+        # Every mode and module, using browser DOM and measuring layout at each viewport.
+        problems=page.evaluate("""() => {
+          const bad=[];
+          const visit=(k,v)=>{
+            history.replaceState(null,'','#/topic/'+k+'/'+v);
+            routeByHash();
+            if(mode!==v||id!==k||el('heroTitle').textContent!==topic(k).title)bad.push(k+'/'+v);
+          };
+          const fits=label=>{
+            if(document.documentElement.scrollWidth>innerWidth+2)bad.push(label+' width '+document.documentElement.scrollWidth);
+          };
+          for(const k of ids){
+            for(const [v] of modes(k)){
+              visit(k,v);
+              if(v==='learn'){
+                for(let i=0;i<topicModules[k].length;i++){
+                  current=i;
+                  const count=el('stageNav').hidden?1:4;
+                  for(let j=0;j<count;j++){
+                    store.steps[i]=j;render();
+                    const s=el('stageContent'),label=[k,i,j].join('/');
+                    if(!s.textContent.trim()||s.textContent.includes('undefined'))bad.push(label+' empty');
+                    const atlas=[...s.querySelectorAll('.mechanism-button')];
+                    if(atlas.length){
+                      const r=atlas.map(b=>b.getBoundingClientRect());
+                      if(r.length!==6||r.some(b=>Math.abs(b.width-r[0].width)>2||b.width<80))bad.push(label+' grid');
+                      if(innerWidth>520 ? r[0].top!==r[1].top||r[0].left!==r[2].left : r[0].top>=r[1].top)bad.push(label+' layout');
+                      for(const b of atlas){
+                        b.click();
+                        if(!b.classList.contains('active')||!s.querySelector('.mech-head h3')?.textContent)bad.push(label+' node');
+                      }
+                    }
+                    if(k!=='reg'&&i===topicModules[k].length-2&&(count===1||j===1)){
+                      const stack=s.querySelector('details.paper-collection');
+                      if(!stack)bad.push(label+' missing papers');
+                      else{
+                        stack.open=true;
+                        const articles=[...stack.querySelectorAll('.paper-card')];
+                        if(articles.length!==5||!articles.every(a=>a.querySelector('.paper-doi')?.href.startsWith('https://doi.org/') && a.querySelector('.paper-title')?.textContent.trim() && a.querySelector('.paper-finding') && a.querySelector('.paper-limits')))bad.push(label+' references');
+                      }
+                    }
+                    fits(label);
+                  }
+                }
+              }else{
+                if(v==='cases'&&document.querySelectorAll('#altView .quiz-card').length!==5)bad.push(k+' cases');
+                if(v==='quick'&&document.querySelectorAll('.quicklist li').length<4)bad.push(k+' quick review');
+                fits(k+'/'+v);
+              }
+            }
+          }
+          visit('lumbar','compare');
+          return bad;
+        }""")
+        if problems: print('VIEW FAILURES',device,problems[:30])
+        ck(f'{device}: complete course sweep (97 views, 295 modules, 871 reading screens)',not problems)
+        page.locator('[data-nerve="1"]').click()
+        page.screenshot(path=str(preview/(device+'-lumbar.png')))
+        ck(f'{device}: select nerve branch',page.locator('[data-nerve="1"]').get_attribute('aria-pressed')=='true')
+        page.locator('[data-mask]').click()
+        ck(f'{device}: conceal labels','?' in page.locator('.network').text_content())
+        page.locator('[data-compare="0"]').select_option('2')
+        ck(f'{device}: comparison selector',page.locator('[data-compare="0"]').input_value()=='2')
+        page.locator('#modes [data-view="localize"]').click()
+        page.locator('[data-locate="3"]').click()
+        page.locator('.recall summary').first.click()
+        ck(f'{device}: reveal localization',page.locator('.recall[open]').count()==1)
+        page.locator('#modes [data-view="learn"]').click()
+        page.locator('#navList [data-nav="0"]').click()
+        page.locator('.atlas-figure').first.scroll_into_view_if_needed()
+        page.locator('.source-fallback').first.wait_for()
+        ck(f'{device}: blocked image uses original reference',page.locator('.source-fallback').first.get_attribute('href').startswith('https://doi.org/'))
+        page.locator('#modes [data-view="cases"]').click()
+        page.locator('[data-case="0"]').wait_for()
+        wrong,correct=page.evaluate('[(questions.lumbar[0].answer+1)%3,questions.lumbar[1].answer]')
+        page.locator(f'[data-answer="0,{wrong}"]').click()
+        page.locator(f'[data-answer="1,{correct}"]').click()
+        page.reload(wait_until='domcontentloaded')
+        ck(f'{device}: reload answers',page.locator('.quiz-card .reason').count()==2 and page.locator('.wrong').count()==1)
+        page.locator('[data-retry="wrong"]').click()
+        ck(f'{device}: retry only mistakes',page.locator('.quiz-card .reason').count()==1 and page.locator('[data-case="1"] .right').count()==1)
+        page.locator('#homeOpen').click()
+        page.locator('.backup summary').click()
+        with page.expect_download() as event:
+            page.locator('#exportBtn').click()
+        backup=event.value.path().read_bytes()
+        ck(f'{device}: exported notes',json.loads(backup)['topics']['crps']['notes']['0']=='study-note-persisted')
+        def upload(data):
+            page.locator('#importFile').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':data})
+        upload(b'{"format":"pain-study-room/1","topics":{"crps":{"done":[99],"notes":{},"steps":{}}}}')
+        page.locator('#backupStatus',has_text="匯入失敗").wait_for()
+        ck(f'{device}: invalid backup leaves notes unchanged',page.evaluate("JSON.parse(localStorage.getItem(storageKey('crps'))).notes[0]")=='study-note-persisted')
+        page.evaluate("localStorage.removeItem(storageKey('crps'))")
+        page.once('dialog',lambda d:d.accept())
+        upload(backup)
+        page.locator('#backupStatus',has_text='已匯入').wait_for()
+        ck(f'{device}: restored original notes',page.evaluate("JSON.parse(localStorage.getItem(storageKey('crps'))).notes[0]")=='study-note-persisted')
+        page.locator('#libraryOpen').click()
+        page.locator('#librarySearch').fill('股外側皮神經')
+        ck(f'{device}: library nerve search',page.locator('#catalogList [data-home-topic="lumbar"]').count()==1)
+        page.keyboard.press('Escape')
+        page.locator('#glossaryOpen').click()
+        page.locator('#termSearch').fill('LAST')
+        ck(f'{device}: glossary lookup','局部麻醉藥' in page.locator('#termResults').inner_text())
+        page.keyboard.press('Escape')
+        if errors: print('RUNTIME',errors[:8])
         ck(f'{device}: no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
         ck(f'{device}: zero JS runtime errors',len(errors)==0)
         context.close()
     browser.close()
 
-ck('static: no private Notion page URLs','app.notion.com/p/' not in html)
-ck('static: public preview medical disclaimer','臨床處置內容仍持續接受專業審閱' in html)
+ck('static: no private Notion page URLs','app.notion.com/p/' not in app)
+ck('static: public preview medical disclaimer','臨床處置內容仍持續接受專業審閱' in app)
 ck('static: DOI source links',html.count('https://doi.org/')>=5)
 ck('static: no remote JS dependency',not re.search(r'<script[^>]+src=[\x22\x27]https?://',html))
 ck('static: 4 learning stages preserved',"const stages=['先建立概念','拆解原理','帶到臨床','讀後整理'];" in html)
-ck('static: no user identifiable string',not any(s in html for s in ['家豪','Chia-Hao','亞東醫院','病歷號','病人姓名']))
+ck('static: no user identifiable string',not any(s in app for s in ['家豪','Chia-Hao','亞東醫院','病歷號','病人姓名']))
 
-report={'date':'2026-11-20','passed':sum(x['pass'] for x in checks),'failed':sum(not x['pass'] for x in checks),'checks':checks,'full_medical_review_completed':False,'live_pages_browser_check_completed':False,'scope':'Local Chromium smoke tests, with test-only in-memory storage shim'}
+server.shutdown()
+server.server_close()
+report={'date':datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat(),'passed':sum(x['pass'] for x in checks),'failed':sum(not x['pass'] for x in checks),'checks':checks,'full_medical_review_completed':False,'live_pages_browser_check_completed':False,'scope':'Chromium on localhost, real localStorage, external resources deliberately blocked'}
 (root/'qa-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+for i in range(0,len(checks),12):
+    print('QA_BATCH '+json.dumps([x['check'] for x in checks[i:i+12]],ensure_ascii=False))
 print(f"Passed {report['passed']}; failed {report['failed']}")
 if report['failed']:raise SystemExit(1)
