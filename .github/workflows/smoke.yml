@@ -5,7 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'chapters/**'
-      - 'tests/smoke_test.py'
+      - 'tests/**'
       - '.github/workflows/smoke.yml'
   workflow_dispatch:
 
@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Validate lessons and render every reading screen
+        run: node tests/render.cjs
       - name: Install browser test dependencies
         run: |
           python -m pip install --upgrade pip
@@ -28,3 +30,16 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Validate course navigation and mechanisms
         run: python tests/smoke_test.py
+
+      - name: Check external figures independently of browser tests
+        if: always()
+        run: python tests/check_figures.py
+      - name: Keep browser checks, previews and figure credits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-room-qa
+          path: |
+            qa-preview/
+            qa-results.json
+          retention-days: 5
