@@ -1,33 +1,71 @@
 # Pain Study Room｜疼痛專科互動學習室
 
-**公開網站：** https://tad820423ntu.github.io/pain_learning/
+[開啟學習室](https://tad820423ntu.github.io/pain_learning/) · [品質紀錄](QA_REPORT.md) · [更新歷程](CHANGELOG.md)
 
-繁體中文疼痛醫學分段學習網站。新首頁可選 CRPS、PHN、Trigeminal Neuralgia、PSPS Type 2、Fibromyalgia、Myofascial Pain Syndrome、Opioid Tolerance & OIH、Taiwan Opioid Regulation 、Cervical Plexus、Brachial Plexus 或 Pain neurobiology，再依「① 認識概念 → ② 理解機轉 → ③ 臨床連結 → ④ 自我整理」逐步學習；其他 15 項主題目前為「規劃中」。
+全站 26 個主題、295 個單元，每個主題均有重點複習與五題病例練習。25 個主題各有五張研究卡，法規篇依官方文件整理。相同研究或影像可用於不同主題。
 
-## 已開放
+## 如何選擇入口
 
-- [CRPS｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/crps)：6 個互動 Pathophysiology 節點
-- [PHN｜13 單元](https://tad820423ntu.github.io/pain_learning/#/topic/phn)：6 個互動 Pathophysiology 節點
-- [Trigeminal Neuralgia｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/tn)：6 個機轉、ICHD-3、MRI／CBZ-OXC／MVD 等決策
-- [PSPS Type 2 / FBSS｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/psps)：術後疼痛、影像與 SCS 選病
-- [Myofascial Pain Syndrome｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/mps)：trigger point、referred pain、DN/TPI
-- [Fibromyalgia｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/fibro)：6 個機轉、ACR 2016、exercise 與藥物證據
-- [Opioid Tolerance & OIH｜12 單元](https://tad820423ntu.github.io/pain_learning/#/topic/oih)：區分 tolerance／dependence／OUD／OIH，藥理、研究和安全 taper
-- [Taiwan Opioid Regulation｜13 單元](https://tad820423ntu.github.io/pain_learning/#/topic/reg)：台灣《管制藥品管理條例》、TFDA 2022、國際政策比較
-- [Cervical Plexus｜10 單元](https://tad820423ntu.github.io/pain_learning/#/topic/cervical)：C1–C4、四條感覺分支、ansa cervicalis、phrenic nerve、頸部阻斷
-- [Brachial Plexus｜10 單元](https://tad820423ntu.github.io/pain_learning/#/topic/brachial)：C5–T1 → roots/trunks/divisions/cords、神經定位、四種 block levels
-- [Pain neurobiology｜4 單元](https://tad820423ntu.github.io/pain_learning/#/topic/basics)：共同機轉入門
+- 疾病篇從機轉進到臨床，分四段閱讀。單元目錄可直接跳轉。
+- 解剖篇能沿圖追溯神經根、隱藏標示、比較兩個分支，再依保留功能練定位。線條表示支配關係，空間位置請對照原文影像。
+- 介入技術從適應症、影像判讀到證據與安全。藥理及神經科學另設藥物比較和路徑圖。
+- 台灣管制藥品篇預設從八個臨床情境開始。可切換到[法規速查](https://tad820423ntu.github.io/pain_learning/#/topic/reg/rules)，篩選法律義務、指引、健保、院內流程及國際比較。
 
-Cervical / Brachial Plexus 採自由閱讀的 Anatomy Atlas：先看原始文獻圖與超音波，再閱讀完整單元及 block 應用，不強制四階段解鎖。其他主題維持原流程。
+## 全部教材
 
-主題首頁支援搜尋和分類。桌機四個學習步驟等寬排成同一列，手機 2×2。閱讀進度與個人筆記僅存在當前瀏覽器 localStorage，沒有帳號與跨裝置同步。
+| 領域 | 主題 | 單元 | 複習 |
+| --- | --- | ---: | --- |
+| 疾病 | [CRPS](https://tad820423ntu.github.io/pain_learning/#/topic/crps) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/crps/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/crps/cases) |
+| 疾病 | [PHN](https://tad820423ntu.github.io/pain_learning/#/topic/phn) | 13 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/phn/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/phn/cases) |
+| 疾病 | [Trigeminal neuralgia](https://tad820423ntu.github.io/pain_learning/#/topic/tn) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/tn/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/tn/cases) |
+| 疾病 | [PSPS Type 2 / FBSS](https://tad820423ntu.github.io/pain_learning/#/topic/psps) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/psps/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/psps/cases) |
+| 疾病 | [Fibromyalgia](https://tad820423ntu.github.io/pain_learning/#/topic/fibro) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/fibro/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/fibro/cases) |
+| 疾病 | [Myofascial pain syndrome](https://tad820423ntu.github.io/pain_learning/#/topic/mps) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/mps/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/mps/cases) |
+| 疾病 | [Headache / occipital neuralgia](https://tad820423ntu.github.io/pain_learning/#/topic/headache) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/headache/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/headache/cases) |
+| 疾病 | [Glossopharyngeal neuralgia](https://tad820423ntu.github.io/pain_learning/#/topic/glossopharyngeal) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/glossopharyngeal/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/glossopharyngeal/cases) |
+| 疾病 | [Cancer pain / breakthrough pain](https://tad820423ntu.github.io/pain_learning/#/topic/cancer) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/cancer/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/cancer/cases) |
+| 疾病 | [Acute postoperative pain](https://tad820423ntu.github.io/pain_learning/#/topic/acute) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/acute/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/acute/cases) |
+| 疾病 | [Phantom limb pain](https://tad820423ntu.github.io/pain_learning/#/topic/phantom) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/phantom/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/phantom/cases) |
+| 疾病 | [Low back pain & radiculopathy](https://tad820423ntu.github.io/pain_learning/#/topic/lbp) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/lbp/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/lbp/cases) |
+| 疾病 | [Peripheral neuropathic pain](https://tad820423ntu.github.io/pain_learning/#/topic/neuropathy) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/neuropathy/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/neuropathy/cases) |
+| 疾病 | [Neck / shoulder / joint pain](https://tad820423ntu.github.io/pain_learning/#/topic/myalgia) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/myalgia/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/myalgia/cases) |
+| 解剖 | [Cervical plexus](https://tad820423ntu.github.io/pain_learning/#/topic/cervical) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/cervical/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/cervical/cases) |
+| 解剖 | [Brachial plexus](https://tad820423ntu.github.io/pain_learning/#/topic/brachial) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/brachial/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/brachial/cases) |
+| 解剖 | [Lumbar plexus](https://tad820423ntu.github.io/pain_learning/#/topic/lumbar) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/lumbar/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/lumbar/cases) |
+| 解剖 | [Sacral plexus](https://tad820423ntu.github.io/pain_learning/#/topic/sacral) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/sacral/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/sacral/cases) |
+| 解剖 | [Dermatomes & myotomes](https://tad820423ntu.github.io/pain_learning/#/topic/dermatomes) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/dermatomes/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/dermatomes/cases) |
+| 解剖 | [Peripheral nerve innervation](https://tad820423ntu.github.io/pain_learning/#/topic/peripheral) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/peripheral/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/peripheral/cases) |
+| 介入技術 | [Facet pain / MBB / RFA](https://tad820423ntu.github.io/pain_learning/#/topic/facet) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/facet/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/facet/cases) |
+| 介入技術 | [Sacroiliac joint pain](https://tad820423ntu.github.io/pain_learning/#/topic/sij) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/sij/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/sij/cases) |
+| 介入技術 | [Neuraxial & regional techniques](https://tad820423ntu.github.io/pain_learning/#/topic/neuraxial) | 10 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/neuraxial/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/neuraxial/cases) |
+| 藥理學 | [Opioid tolerance & OIH](https://tad820423ntu.github.io/pain_learning/#/topic/oih) | 12 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/oih/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/oih/cases) |
+| 醫學法規 | [Taiwan opioid regulation](https://tad820423ntu.github.io/pain_learning/#/topic/reg) | 13 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/reg/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/reg/cases) |
+| 神經科學 | [Pain neurobiology](https://tad820423ntu.github.io/pain_learning/#/topic/basics) | 11 | [速讀](https://tad820423ntu.github.io/pain_learning/#/topic/basics/quick) · [病例](https://tad820423ntu.github.io/pain_learning/#/topic/basics/cases) |
 
-## 一句話製作新章
+## 筆記與隱私
 
-在 ChatGPT 說 **「幫我做新的一章」**，會依 [完整工作流](WORKFLOW.md) 完成「新增 → 醫學查證 → 跨章統整 → 網站測試 → GitHub 更新」。
+瀏覽器 localStorage 保存單元、閱讀位置、筆記和作答。切換裝置、清除網站資料前，從首頁「備份與匯入」匯出 JSON。匯入會先核對格式並顯示將被取代的主題。勿在筆記輸入可識別的病例資料，也不要把私人備份提交到公開 repo。
 
-品質與版控檔案： [QA 報告](QA_REPORT.md)、[QA 結果](qa-results.json)、[內容狀態](content-manifest.json)、[更新紀錄](CHANGELOG.md)。
+## 內容與來源
 
-GitHub Pages 從 main 分支根目錄部署。不應在網站中公開病人資料、私人 Notion、未授權教科書內容或 API 密鑰。
+公開試讀版。部分重點已查核，尚未完成醫療或法律專業人員的逐條獨立審閱。臨床使用前應回查現行法令、指引、當地許可證仿單和院內流程。課程內的外部影像附作者、來源與授權連結，外站無法載入時可回原文。本站不追蹤個人讀書進度，亦不自動同步 Notion。
 
-**目前是公開試讀版，不是已完成全篇臨床專家審閱的醫學教材。** 重要數字完成部分交叉核對，但全部藥物劑量、臺灣核准適應症與介入技術仍需逐項審核。TN 與 Fibromyalgia 目前完成重點數據交叉核對，尚未完成獨立專家逐句審查。網站不取代醫師臨床判斷。
+## 開發與檢查
+
+本站為原生 HTML、CSS 及 JavaScript。從根目錄執行下列指令，再開啟 http://127.0.0.1:8000/ 。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+使用 Node.js 20 以上與 Python 3.11 以上，於獨立環境執行測試。
+
+```sh
+node tests/render.cjs
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/smoke_test.py
+python3 tests/check_figures.py
+```
+
+瀏覽器測試採用隔離的暫時設定檔及真實本機儲存，刻意阻擋外部請求來驗證備援。最後一項會另行連線檢驗圖片。維護時請參考 [WORKFLOW.md](WORKFLOW.md) 及 [content-manifest.json](content-manifest.json)。

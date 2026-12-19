@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 · 全部 26 個主題開放
+
+- 擴充原有 11 個主題，新增八篇臨床課程、四篇解剖及三篇介入。保留外部既有連結及筆記索引。
+- 六篇解剖加入互動關係圖、兩兩比較及定位題。醫學法規改用情境、速查和完整講義三個入口。
+- 增加 80 張研究卡、快速複習、逐題解析、錯題重練、筆記備份及還原。
+- 以實際網頁及本機儲存測試三種螢幕尺寸。詳見 [QA_REPORT.md](QA_REPORT.md)。
+
 ## 2026-12-05 · Anatomy Atlas free reading
 - Cervical / brachial: image-first atlas, direct unit navigation, manual completion, original open-access figures and block references. Existing chapter data and storage keys unchanged. Smoke assertions adapted; execution and deployment pending verification.
 
