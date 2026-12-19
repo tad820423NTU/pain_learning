@@ -272,6 +272,7 @@ function drawTerms(){
 }
 let returnFocus;
 function closePanels(){
+ if(el('figureViewer').open)el('figureViewer').close();
  for(const k of ['libraryBack','glossaryBack'])el(k).classList.remove('open');
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;
 }
@@ -302,6 +303,13 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('click',e=>{
+ const thumbnail=e.target.closest?.('.atlas-figure > a:not(.source-fallback)');
+ if(thumbnail&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();
+  plates=[...thumbnail.closest('.atlas-gallery').querySelectorAll('.atlas-figure img:not([hidden])')];
+  changeFigure(plates.indexOf(thumbnail.querySelector('img')));
+  el('figureViewer').showModal();return;
+ }
  if(e.target===el('libraryBack')||e.target===el('glossaryBack'))return closePanels();
  const b=e.target.closest('button,[data-nerve]');if(!b)return;const d=b.dataset;
  if(d.homeTopic)return switchTo(d.homeTopic);
@@ -343,6 +351,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('error',e=>{
  const img=e.target;if(!img.matches?.('.atlas-figure img'))return;
  const box=img.closest('figure'),a=box.querySelector('small a');
+ if(!img.dataset.external&&img.src!==img.dataset.original){img.dataset.external='yes';img.src=img.dataset.original;return}
  if(!img.dataset.retried&&img.src.includes('-550.jpg')){img.dataset.retried='yes';img.src=img.src.replace('-550.jpg','.jpg');img.parentElement.href=img.src;return}
  img.hidden=true;img.parentElement.href=a.href;img.parentElement.classList.add('source-fallback');img.parentElement.append('前往原文查看影像 ↗');
 },true);
@@ -352,3 +361,34 @@ window.addEventListener('storage',e=>{
 });
 window.addEventListener('hashchange',routeByHash);
 routeByHash();
+let plates=[],plate=0;
+function changeFigure(n){
+ if(!plates.length)return;
+ for(let i=0;i<plates.length;i++){
+  plate=(n+plates.length+i)%plates.length;
+  if(!plates[plate].hidden)break;
+ }
+ const img=plates[plate],box=img.closest('figure');
+ const target=el('largePicture');
+ target.src=img.currentSrc||img.src;target.alt=img.alt;
+ target.classList.remove('zoomed');
+ el('imageHeading').textContent=img.alt;
+ const details=el('pictureCaption');
+ details.replaceChildren(box.querySelector('figcaption p').cloneNode(true),box.querySelector('small').cloneNode(true));
+ const original=document.createElement('a');
+ original.href=img.dataset.original;original.target='_blank';original.rel='noopener noreferrer';
+ original.textContent='出版者影像 ↗';details.append('　',original);
+ el('imageIndex').textContent=(plate+1)+' / '+plates.length;
+ el('priorFigure').hidden=el('nextFigure').hidden=plates.length===1;
+ el('pictureArea').scrollTop=0;el('pictureArea').scrollLeft=0;
+}
+el('closeFigure').onclick=()=>el('figureViewer').close();
+el('priorFigure').onclick=()=>changeFigure(plate-1);
+el('nextFigure').onclick=()=>changeFigure(plate+1);
+el('largePicture').onclick=e=>e.target.classList.toggle('zoomed');
+el('figureViewer').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();changeFigure(plate+(e.key==='ArrowLeft'?-1:1));
+ }
+};
+el('figureViewer').onclose=()=>{plates=[];el('largePicture').removeAttribute('src')};

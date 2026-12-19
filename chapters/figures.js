@@ -16,7 +16,7 @@ const figureSources={
 };
 const figures={
  cervical:[
- ['neck',3,'C7–8 橫切面','由胸鎖乳突肌往深面找頸動脈、內頸靜脈、頸長肌及膈神經。'],
+ ['neck',3,'C7–8 橫切示意圖','由胸鎖乳突肌往深面找頸動脈、內頸靜脈、頸長肌及膈神經。'],
  ['neck',1,'C4 橫切超音波','辨認皮下、胸鎖乳突肌深面及更深的椎旁層次。'],
  ['neck',2,'C5 後頸肌群','從斜方肌追到頭夾肌、半棘肌與多裂肌，此為相鄰區域。'],
  ['neck',4,'C6 交感鏈周邊構造','對照頸長肌、甲狀腺、頸動脈與前結節。C6 影像不等於星狀神經節本體。']],
@@ -49,25 +49,26 @@ const figures={
  ['ankle',5,'腓淺神經','找小腿外側筋膜與神經穿出位置。'],
  ['ankle',7,'腓腸神經','以小隱靜脈與外踝附近皮區追蹤純感覺分支。']],
  facet:[['facet',3,'腰椎內側支透視','比較正位與側位的骨性關係。靶點和節段支配依腰椎共識判讀。']],
- sij:[['ilium',1,'薦髂區超音波','定位薦骨後孔、髂骨與骨面聲影，僅供解剖對照。'],['si',3,'關節內透視','查看關節位置與造影分布，個案報告僅供辨認影像。']],
+ sij:[['ilium',1,'薦髂區超音波','以薦骨後孔、髂骨與骨面聲影定位。圖中的臭氧注射來自原研究，這裡只辨認構造。'],['si',3,'薦髂關節透視','找出關節投影與顯影區域。圖來自個案報告，無法由單一投影或個案推論介入療效。']],
  neuraxial:[['spine',9,'腰椎旁正中矢狀斜切','辨認椎板、椎板間隙與深部聲窗。'],['spine',10,'透視與 CT 切面','比較投影和斷面的造影劑分布。此為文獻影像，未推薦圖中技術。']]
 };
 function imageInfo([src,n,title,note]){
  if(src==='map')return {title,note,url:'https://upload.wikimedia.org/wikipedia/commons/4/47/Dermatoms.svg',article:'https://commons.wikimedia.org/wiki/File:Dermatoms.svg',credit:'Ralf Stephan · 公共領域'};
  const [key,doi,name]=figureSources[src], journal=key.split('-')[0];
  const url=`https://mdpi-res.com/${journal}/${key}/article_deploy/html/images/${key}-g${String(n).padStart(3,'0')}-550.jpg`;
- return {title,note,url,article:'https://doi.org/10.3390/'+doi,credit:name+' · Fig. '+n};
+ return {title,note,url,local:'media/atlas/'+url.split('/').pop(),article:'https://doi.org/10.3390/'+doi,credit:name+' · Fig. '+n};
 }
 function gallery(id){
  const list=figures[id];if(!list)return '';
- return `<section class="atlas-gallery"><h3>原圖與影像對照</h3><p>點圖放大，點圖說下方的作者開啟原文。影像用於辨認構造。</p><div class="atlas-figures">${list.map(item=>{
- const {title,note,url,article,credit}=imageInfo(item);
- return `<figure class="atlas-figure"><a href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="${url}" alt="${title}" referrerpolicy="no-referrer"></a><figcaption><b>${title}</b><p>${note}</p><small>${link(credit,article)} ${item[0]==='map'?'':link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')}</small></figcaption></figure>`}).join('')}</div></section>`;
+ return `<section class="atlas-gallery"><h3>原圖與影像對照</h3><p>點圖可放大及切換影像。作者連結可查閱原文，影像僅供辨認構造。</p><div class="atlas-figures">${list.map(item=>{
+ const {title,note,url,article,credit,local}=imageInfo(item);
+ return `<figure class="atlas-figure"><a href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" data-original="${url}" src="${local||url}" alt="${title}" referrerpolicy="no-referrer"></a><figcaption><b>${title}</b><p>${note}</p><small>${link(credit,article)} ${item[0]==='map'?'':link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')}</small></figcaption></figure>`}).join('')}</div></section>`;
 }
 // The root graph is an original relationship diagram, not a spatial drawing.
 function diagram(id,active=0,conceal=false){
  const rows=pathways[id], roots=[...new Set(rows.flatMap(x=>x[0].split(',')))];
  const h=rows.length*46+18, y=i=>32+46*i, ry=i=>32+(h-64)*i/Math.max(1,roots.length-1);
+ roots.sort((a,b)=>'CTLS'.indexOf(a[0])-'CTLS'.indexOf(b[0])||parseInt(a.slice(1))-parseInt(b.slice(1)));
  const selected=rows[active][0].split(',');
  const wires=rows.flatMap(([set],i)=>set.split(',').map(root=>[i,roots.indexOf(root)])).sort(([a],[b])=>Number(a===active)-Number(b===active));
  return `<div class="map-box"><div class="spread"><b>${id==='dermatomes'?'肌節與代表動作':'神經根與分支'}</b><button class="btn-sm" data-mask>${conceal?'顯示標示':'隱藏標示'}</button></div>
@@ -75,7 +76,7 @@ function diagram(id,active=0,conceal=false){
  <svg class="network" viewBox="0 0 420 ${h}" aria-label="互動支配關係圖">
  ${wires.map(([i,j])=>`<path d="M51 ${ry(j)} C 121 ${ry(j)},107 ${y(i)},181 ${y(i)}" stroke="${active===i?'#c38a47':'#bccdc9'}" fill="none" stroke-width="${i===active?3:1.2}"/>`).join('')}
  ${roots.map((r,j)=>`<rect x="3" y="${ry(j)-15}" width="49" height="30" rx="9" fill="${selected.includes(r)?'#264f5b':'#dde8e4'}"/><text x="27" y="${ry(j)+5}" text-anchor="middle" fill="${selected.includes(r)?'#fff':'#375363'}">${r}</text>`).join('')}
- ${rows.map((r,i)=>`<g data-nerve="${i}" role="button" tabindex="0" aria-label="${conceal?'分支 '+(i+1):r[1]}" aria-pressed="${i===active}"><rect x="175" y="${y(i)-19}" width="241" height="38" rx="9" fill="${active===i?'#2b5d62':'#fff'}" stroke="#99b9b0"/><text x="186" y="${y(i)+5}" fill="${active===i?'white':'#264650'}">${conceal?'分支 '+(i+1)+'  ·  ?':r[1]}</text></g>`).join('')}</svg>
+ ${rows.map((r,i)=>`<g data-nerve="${i}" role="button" tabindex="0" aria-label="${conceal?'分支 '+(i+1):r[1]}" aria-pressed="${i===active}"><rect x="175" y="${y(i)-19}" width="241" height="38" rx="9" fill="${active===i?'#2b5d62':'#fff'}" stroke="#99b9b0"/><text x="186" y="${y(i)+5}" style="font-size:${r[1].length>26?12:r[1].length>21?14:15}px" fill="${active===i?'white':'#264650'}">${conceal?'分支 '+(i+1)+'  ·  ?':r[1]}</text></g>`).join('')}</svg>
  <div class="map-answer"><b>${conceal?'由動作與感覺推測分支':rows[active][1]+' · '+rows[active][0]}</b><p>${rows[active][2]} ｜ ${rows[active][3]}</p>${conceal?'':rows[active][4]}</div></div>`;
 }
 function compareTable(id,a=0,b=1){

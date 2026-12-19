@@ -174,6 +174,12 @@ body.at-home #homeOpen,body.at-home #libraryOpen{display:none}
 </div>
 </div>
 <div class="library-back" id="libraryBack" role="dialog" aria-modal="true" aria-label="疼痛專科主題圖書館"><div class="library-window"><div class="modal-top"><div><h2>疼痛專科學習圖書館</h2><p>切換主題後，隨時可從原來的地方接著讀。</p></div><button class="close" id="libraryClose" aria-label="關閉主題圖書館">×</button></div><input class="search" id="librarySearch" placeholder="搜尋 PHN、神經叢、central sensitization、癌症疼痛……"><div class="library-filters" id="libraryFilters"></div><div id="catalogList"></div><p class="library-note">站內病例為教學情境，供練習臨床推理。</p></div></div><div class="glossary-back" id="glossaryBack" role="dialog" aria-modal="true" aria-label="醫學術語字典"><div class="modal"><div class="modal-top"><div><h2>醫學術語字典</h2><p>保留英文專業術語，中文協助理解。可以搜尋。</p></div><button class="close" id="glossaryClose" aria-label="關閉">×</button></div><input class="search" id="termSearch" placeholder="輸入 central sensitization、allodynia……"><div id="termResults"></div></div></div>
+<dialog id="figureViewer" aria-labelledby="imageHeading">
+ <div class="spread"><strong id="imageHeading"></strong><button class="btn-sm" id="closeFigure">關閉 ×</button></div>
+ <div id="pictureArea"><img id="largePicture" alt=""></div>
+ <div id="pictureCaption"></div>
+ <div class="spread"><button id="priorFigure" class="btn-sm">← 上一張</button><span id="imageIndex" role="status"></span><button id="nextFigure" class="btn-sm">下一張 →</button></div>
+</dialog>
 <script src="chapters/psps2.js"></script>
 <script src="chapters/mps.js"></script>
 <script src="chapters/oih.js"></script>

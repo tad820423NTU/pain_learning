@@ -23,6 +23,11 @@ for(const id of ids){
  if(images)assert(!read(`gallery('${id}')`).includes('undefined'));
  output.push({id,name:t.title,category:t.group,modules:ms.length,board_cases:qs.length,evidence_cards:cards,figures:images?.length||0,interactive_nodes:(html.match(/data-mech=/g)||[]).length});
 }
+const files=read("Object.values(figures).flat().map(imageInfo).map(x=>x.local).filter(Boolean)");
+assert.equal(new Set(files).size,29);
+for(const f of files){
+ assert(f.startsWith('media/atlas/')&&fs.readFileSync(f).readUInt16BE(0)===0xffd8, f);
+}
 console.log({topics:ids.length,modules,cases:count,figures:figs,papers:output.reduce((s,x)=>s+x.evidence_cards,0)});
 if(process.argv.includes('--figures'))console.log(JSON.stringify(read('Object.values(figures).flat().map(imageInfo)')));
 if(process.argv.includes('--metadata'))console.log(JSON.stringify(output));
